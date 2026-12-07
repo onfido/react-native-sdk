@@ -2,7 +2,7 @@
   "version": "v1",
   "packages": {
     "@onfido/react-native-sdk": {
-      "signature": "76565fd01251e84458b0fa37d0a4ffda",
+      "signature": "7313cb9929d7f15b62ce8ff2186455c9",
       "file": true
     }
   }

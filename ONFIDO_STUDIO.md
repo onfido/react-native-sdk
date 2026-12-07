@@ -18,7 +18,7 @@ The SDK supports:
 
 * React Native 0.68+
 * iOS 13+
-* Supports Xcode 15+
+* Supports Xcode 26+
 * Supports Android API level 21+
 
 
@@ -39,6 +39,15 @@ npm --prefix node_modules/@onfido/react-native-sdk/ run updateBuildGradle
 ```
 
 ### 3. Update your iOS configuration files
+New versions of the `Onfido` iOS pod that this SDK depends on are published to the Onfido spec repo. Add it to the top of `ios/Podfile`, together with the CocoaPods CDN that your other pods still need:
+
+```ruby
+source 'https://github.com/onfido/onfido-ios-sdk.git'
+source 'https://cdn.cocoapods.org/'
+```
+
+If you already use this SDK, follow [Moving to the Onfido spec repo](README.md#moving-to-the-onfido-spec-repo).
+
 Change ios/Podfile to use version 13:
 
 ```ruby

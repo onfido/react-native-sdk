@@ -13,7 +13,7 @@
     self = [super init];
     if (self) {
         _pluginPlatform = @"react-native";
-        _pluginVersion = @"16.4.0";
+        _pluginVersion = @"17.0.0";
     }
     return self;
 }

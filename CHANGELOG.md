@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Future version
 
+## [17.0.0] - 2026-11-26
+
+### Changed:
+
+- Updated underlying Onfido native SDK versions:
+  - iOS 35.0.0 (up from 33.1.4)
+  - Android 24.0.x (up from 23.10.x)
+- The underlying Onfido iOS SDK is now built with Xcode 26. Integrating this version of the SDK requires Xcode 26 or newer.
+- The underlying Onfido iOS SDK is now published to the `https://github.com/onfido/onfido-ios-sdk.git` spec repo. From 2 December 2026, CocoaPods trunk is read-only, so new versions will only be available from that spec repo. To keep receiving new versions, add it, together with `https://cdn.cocoapods.org/`, to the top of your `ios/Podfile` (see [MIGRATION.md](MIGRATION.md) and [Moving to the Onfido spec repo](README.md#moving-to-the-onfido-spec-repo))
+
 ## [16.4.0] - 2026-08-05
 
 ### Changed:

@@ -4,8 +4,28 @@ The guides below are provided to ease the transition of existing applications us
 
 If your migration involves upgrading across multiple SDK versions, be sure to read each individual guide in order to account for all relevant breaking changes.
 
+* [Onfido react native SDK 17.0.0 Migration Guide](#onfido-react-native-sdk-1700-migration-guide)
 * [Onfido react native SDK 12.0.0 Migration Guide](#onfido-rn-sdk-900-migration-guide)
 * [Onfido react native SDK 9.0.0 Migration Guide](#onfido-rn-sdk-900-migration-guide)
+
+## Onfido React Native SDK 17.0.0 Migration Guide
+
+### Platform Changes
+
+- The minimum supported Xcode version is now Xcode 26 (from the underlying Onfido iOS SDK 34.0.0). The iOS SDK binaries are built with the Xcode 26 Swift compiler, so they cannot be used with earlier Xcode versions.
+- The underlying Onfido iOS SDK is now published to the Onfido spec repo. From 2 December 2026, CocoaPods trunk is read-only, so new versions of the `Onfido` iOS pod are only published to the Onfido spec repo. To keep receiving new versions, add the following lines to the top of your `ios/Podfile`, together with the CocoaPods CDN that your other pods still need, then run `pod update Onfido` from the `ios` directory (see [Moving to the Onfido spec repo](README.md#moving-to-the-onfido-spec-repo)):
+  ```ruby
+  source 'https://github.com/onfido/onfido-ios-sdk.git'
+  source 'https://cdn.cocoapods.org/'
+  ```
+- The underlying Onfido Android SDK is now 24.0.0, which updates Bouncy Castle to 1.86. If your Android build fails with "2 files found with path 'META-INF/LICENSE.md'", add the following to the `android` block of your `android/app/build.gradle`:
+  ```groovy
+  packagingOptions.resources.pickFirsts += "META-INF/LICENSE.md"
+  ```
+  If your build also fails with "2 files found with path 'META-INF/versions/9/OSGI-INF/MANIFEST.MF'" (a possible issue since Onfido Android SDK 21.0.0, used from React Native SDK 13.0.0), add:
+  ```groovy
+  packagingOptions.resources.excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+  ```
 
 ## Onfido React Native SDK 12.0.0 Migration Guide
 

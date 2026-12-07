@@ -69,7 +69,13 @@ def enableProguardInReleaseBuilds = false
 def jscFlavor = 'org.webkit:android-jsc:+'
 
 android {
+    namespace "com.sampleapp"
+
     compileSdkVersion rootProject.ext.compileSdkVersion
+
+    buildFeatures {
+        buildConfig true
+    }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
@@ -131,6 +137,7 @@ android {
     }
 
     packagingOptions.resources.excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+    packagingOptions.resources.pickFirsts += "META-INF/LICENSE.md"
 }
 
 dependencies {

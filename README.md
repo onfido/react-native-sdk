@@ -22,7 +22,7 @@ In January 2026, Entrust released the next major version ([v100](https://documen
 
 For more detailed documentation, please refer to the Entrust IDV SDK [integration](https://documentation.identity.entrust.com/sdk/sdk-integration-guide-2025/) and [migration](https://documentation.identity.entrust.com/sdk/sdk-migration-guide-2025/) guides. 
 
-The Onfido Smart Capture SDK for React Native will continue to be supported for a period of 9 months from the upcoming release of the Document Capture, NFC Capture, and Authentication native modules, in line with our [SDK versioning policy](https://documentation.identity.entrust.com/sdk/sdk-version-releases/#major). Based on current release expectations, this means the Onfido SDKs will remain supported until June 2027.
+The Onfido Smart Capture SDK for React Native will continue to be supported for a period of 9 months from the upcoming release of the Document Capture, NFC Capture, and Authentication native modules, in line with our [SDK versioning policy](https://documentation.identity.entrust.com/sdk/sdk-version-releases/#major). Based on current release expectations, this means the Onfido SDKs will remain supported until September 2027.
 
 The Onfido Smart Capture SDKs provide a set of screens and functionalities that enable applications to implement user identity verification flows. Each SDK contains:
 
@@ -55,8 +55,8 @@ Check that you have entered correct billing details inside your [Onfido Dashboar
 The React Native SDK supports:
 
 * React Native (up to and including version 0.72)
-* iOS 12+
-* Xcode 15+
+* iOS 13+
+* Xcode 26+
 * Android API level 21+
 * iPads and tablets
 
@@ -151,6 +151,12 @@ class YourCustomApplication : MultiDexApplication() {
 
 #### Update your iOS configuration files
 
+New versions of the `Onfido` iOS pod that this SDK depends on are published to the Onfido spec repo. Add it to the top of `ios/Podfile`, together with the CocoaPods CDN that your other pods still need:
+```ruby
+source 'https://github.com/onfido/onfido-ios-sdk.git'
+source 'https://cdn.cocoapods.org/'
+```
+
 Change `ios/Podfile` to use version 13:
 ```
 platform :ios, '13.4'
@@ -183,6 +189,15 @@ cd ios
 pod install
 cd ..
 ```
+
+##### Moving to the Onfido spec repo
+
+From 2 December 2026, CocoaPods trunk is read-only, so new versions of the `Onfido` iOS pod are only published to the Onfido spec repo. If you already use this SDK:
+
+1. Make sure both `source` lines above are at the top of `ios/Podfile`
+2. Run `pod update Onfido` from the `ios` directory
+
+Versions you have already installed are not affected.
 
 #### NFC capture using Onfido Studio
 
@@ -242,7 +257,6 @@ dependencies {
   implementation 'com.onfido.sdk.capture:onfido-capture-sdk:x.y.z' {
     exclude group: 'net.sf.scuba', module: 'scuba-sc-android'
     exclude group: 'org.jmrtd', module: 'jmrtd'
-    exclude group: 'com.madgag.spongycastle', module: 'prov'
   }
 }
 ```
@@ -250,15 +264,15 @@ dependencies {
 If your application already uses the same libraries that the Onfido SDK needs for the NFC feature, you may encounter some dependency conflicts that will impact and could interfere with the NFC capture in our SDK. In such cases, we propose using the dependency resolution strategy below, by adding the following lines to your `build.gradle` file:
 
 ```gradle
-implementation ("com.onfido.sdk:onfido-<variant>:19.1.0"){
+implementation ("com.onfido.sdk:onfido-<variant>:24.0.0"){
      exclude group: "org.bouncycastle"
  }
  implementation ("the other library that conflicts with Onfido on BouncyCastle") {
      exclude group: "org.bouncycastle"
  }
  
- implementation "org.bouncycastle:bcprov-jdk15to18:1.69"
- implementation "org.bouncycastle:bcutil-jdk15to18:1.69"
+ implementation "org.bouncycastle:bcprov-jdk18on:1.86"
+ implementation "org.bouncycastle:bcutil-jdk18on:1.86"
 ```
 
 #### NFC Options
